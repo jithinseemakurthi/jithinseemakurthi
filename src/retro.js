@@ -1,3 +1,5 @@
+import { landscape } from "./night.js";
+landscape(document.getElementById("sky"));
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { projects, skillGroups, publishedProjects } from "./data.js";
@@ -35,23 +37,21 @@ function art(i) {
     "</svg>"
   );
 }
-const featured = publishedProjects
-  .slice(0, 3)
-  .map((p, i) => ({
-    ...p,
-    title: ["GeoSentinel-NER", "Vibe Guider", "Predictronics AI"][i],
-    accent: ["#ff8045", "#ba9dff", "#70e6ca"][i],
-    summary: [
-      "Maps landslide risk across Northeast India.",
-      "Runs AI workflows locally with Ollama.",
-      "Charts equipment readings from CSV files or a live gateway.",
-    ][i],
-    description: [
-      "Weather reports, satellite observations, sensors and local reports feed into a single map. The platform combines these signals to flag areas at risk and send alerts.",
-      "A React workspace for working with language models on your own computer. Ollama handles local inference, so you can use a model running on your machine.",
-      "Upload a CSV or connect a REST gateway to inspect equipment health over time. The charts use the timestamps in each reading, so you can trace a change back to its source.",
-    ][i],
-  }));
+const featured = publishedProjects.slice(0, 3).map((p, i) => ({
+  ...p,
+  title: ["GeoSentinel-NER", "Vibe Guider", "Predictronics AI"][i],
+  accent: ["#ff8045", "#ba9dff", "#70e6ca"][i],
+  summary: [
+    "Maps landslide risk across Northeast India.",
+    "Runs AI workflows locally with Ollama.",
+    "Charts equipment readings from CSV files or a live gateway.",
+  ][i],
+  description: [
+    "Weather reports, satellite observations, sensors and local reports feed into a single map. The platform combines these signals to flag areas at risk and send alerts.",
+    "A React workspace for working with language models on your own computer. Ollama handles local inference, so you can use a model running on your machine.",
+    "Upload a CSV or connect a REST gateway to inspect equipment health over time. The charts use the timestamps in each reading, so you can trace a change back to its source.",
+  ][i],
+}));
 const dialog = document.querySelector("dialog");
 const artwork = (i) =>
   `<div class="art" style="color:${featured[i].accent}" aria-hidden="true">${art(i)}</div>`;
@@ -360,14 +360,14 @@ function boot() {
     [-2.25, -1.92, 0.12],
     [-1.47, -1.9, -0.4],
   ]);
-  scene.add(new T.HemisphereLight(0xfff7ec, 0xd2bdbe, 1.36));
-  const sun = new T.DirectionalLight(0xfff5e7, 2.05);
+  scene.add(new T.HemisphereLight(0xfff7ec, 0x9674ff, 1.36));
+  const sun = new T.DirectionalLight(0xffede0, 2.05);
   sun.position.set(-4, 7, 5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.normalBias = 0.014;
   scene.add(sun);
-  const rim = new T.DirectionalLight(0xff9350, 2.3);
+  const rim = new T.DirectionalLight(0xfb66c7, 2.3);
   rim.position.set(3, 4, -4);
   scene.add(rim);
   const floor = mesh(
@@ -386,9 +386,10 @@ function boot() {
   group.rotation.order = "YXZ";
   group.rotation.y = yaw;
   group.rotation.x = pitch;
+  let game = null;
   function resize() {
     let a = stage.clientWidth / stage.clientHeight,
-      h = Math.max(6.77, 7.35 / a) / 2;
+      h = game ? Math.max(3.36, 3.5 / a) / 2 : Math.max(6.77, 7.35 / a) / 2;
     Object.assign(cam, { left: -h * a, right: h * a, top: h, bottom: -h });
     cam.updateProjectionMatrix();
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
@@ -411,11 +412,144 @@ function boot() {
   $("open").onclick = () => showProject(mode - 1);
   $("reset").onclick = () => select(0);
 
+  const basePosition = cam.position.clone();
+  function play() {
+    drag = null;
+    game = {
+      score: 0,
+      x: 320,
+      star: 320,
+      y: 55,
+      miss: 0,
+      time: 0,
+      over: false,
+    };
+    group.position.y = 0;
+    group.rotation.set(0, 0, 0);
+    yaw = pitch = 0;
+    cam.position.set(0, 0.65, 13);
+    cam.lookAt(0, 0.65, 0);
+    $("gamebar").hidden = false;
+    $("again").hidden = true;
+    $("status").textContent = "Drag or use ← →";
+    document.querySelector(".controls").hidden = true;
+    stage.parentElement.classList.add("playing");
+    stage.focus({ preventScroll: true });
+    if (innerWidth <= 760 || stage.getBoundingClientRect().top < 0)
+      stage.scrollIntoView({ block: "center", behavior: "instant" });
+    resize();
+  }
+  function leave() {
+    game = null;
+    cam.position.copy(basePosition);
+    cam.lookAt(0, 0, 0);
+    $("gamebar").hidden = true;
+    document.querySelector(".controls").hidden = false;
+    stage.parentElement.classList.remove("playing");
+    select(0);
+    resize();
+    stage.focus({ preventScroll: true });
+  }
+  $("play").hidden = false;
+  $("play").onclick = play;
+  $("again").onclick = play;
+  $("exit").onclick = leave;
+  document.addEventListener("keydown", (e) => {
+    if (!game) return;
+    if (e.key === "Escape") leave();
+    else if (e.key === "Enter" && game.over && e.target === stage) play();
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      game.x = T.MathUtils.clamp(
+        game.x + (e.key === "ArrowLeft" ? -44 : 44),
+        60,
+        580,
+      );
+    }
+  });
+  function steer(e) {
+    const bounds = stage.getBoundingClientRect();
+    game.x = T.MathUtils.clamp(
+      320 +
+        ((((e.clientX - bounds.left) / bounds.width - 0.5) * cam.right * 2) /
+          2.77) *
+          640,
+      60,
+      580,
+    );
+  }
+  function tick(t) {
+    const g = game;
+    if (!g || g.over) return;
+    const dt = Math.min(0.05, (t - g.time) / 1000);
+    g.time = t;
+    g.y += dt * Math.min(480, 190 + g.score * 17);
+    if (g.y >= 407) {
+      if (Math.abs(g.x - g.star) < 75) g.score++;
+      else g.miss++;
+      g.star = 64 + Math.random() * 512;
+      g.y = 68;
+      if (g.miss >= 3) {
+        g.over = true;
+        $("again").hidden = false;
+        $("status").textContent = "Score " + g.score;
+      }
+    }
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#100921";
+    ctx.fillRect(0, 0, 640, 512);
+    ctx.fillStyle = "#8259ab";
+    for (let i = 0; i < 64; i++)
+      ctx.fillRect((i * 173) % 640, (i * 97 + t * 0.045) % 512, 3, 3);
+    ctx.fillStyle = "#ffe0a1";
+    ctx.font = "bold 30px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("SCORE " + g.score + "    LIVES " + (3 - g.miss), 320, 54);
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = "#ff7d34";
+    ctx.fillStyle = "#ffd164";
+    if (g.over) {
+      ctx.font = "bold 60px monospace";
+      ctx.fillText("GAME OVER", 320, 262);
+    } else {
+      [
+        "0001000",
+        "0011100",
+        "1111111",
+        "0111110",
+        "0111110",
+        "0100010",
+      ].forEach((line, j) =>
+        [...line].forEach((b, i) => {
+          if (b === "1")
+            ctx.fillRect(g.star - 21 + i * 6, g.y - 18 + j * 6, 6, 6);
+        }),
+      );
+      ctx.fillStyle = "#86ffef";
+      ctx.shadowColor = "#3aeaff";
+      ctx.fillRect(g.x - 58, 430, 116, 14);
+      ctx.fillRect(g.x - 58, 412, 12, 19);
+      ctx.fillRect(g.x + 46, 412, 12, 19);
+    }
+    ctx.shadowBlur = 0;
+    tex.needsUpdate = true;
+    dirty = true;
+  }
+  const params = new URLSearchParams(location.search);
+  const slot = Number(params.get("project"));
+  if (slot >= 1 && slot <= 3 && Number.isInteger(slot)) select(slot);
+  if (params.has("play")) play();
+
   stage.onpointerdown = (e) => {
+    if (game) {
+      stage.setPointerCapture(e.pointerId);
+      return steer(e);
+    }
     drag = [e.clientX, e.clientY, yaw, pitch];
     stage.setPointerCapture(e.pointerId);
   };
   stage.onpointermove = (e) => {
+    if (game) return steer(e);
     if (drag) {
       yaw = drag[2] + (e.clientX - drag[0]) * 0.012;
       pitch = T.MathUtils.clamp(
@@ -426,12 +560,14 @@ function boot() {
     }
   };
   stage.onpointerup = (e) => {
+    if (game) return;
     if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 5)
       swap();
     drag = null;
   };
   stage.onpointercancel = () => (drag = null);
   stage.onkeydown = (e) => {
+    if (game) return;
     if (e.key === "Enter") swap();
     if (e.key.startsWith("Arrow")) {
       e.preventDefault();
@@ -446,9 +582,11 @@ function boot() {
   const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   if (!reduced)
     setInterval(() => {
-      if (!mode && !document.hidden) {
+      if (!game && !mode && !document.hidden) {
         draw(true);
-        setTimeout(() => draw(), 140);
+        setTimeout(() => {
+          if (!game) draw();
+        }, 140);
       }
     }, 4700);
   let last = -40;
@@ -464,7 +602,8 @@ function boot() {
     if (
       !visible ||
       document.querySelector("dialog").open ||
-      (reduced &&
+      (!game &&
+        reduced &&
         !dirty &&
         group.rotation.y === yaw &&
         group.rotation.x === pitch)
@@ -481,7 +620,8 @@ function boot() {
     last = t;
     group.rotation.y += (yaw - group.rotation.y) * (reduced ? 1 : 0.24);
     group.rotation.x += (pitch - group.rotation.x) * (reduced ? 1 : 0.24);
-    if (!reduced) group.position.y = 0.035 * Math.sin(t * 0.0016);
+    if (game) tick(t);
+    else if (!reduced) group.position.y = 0.035 * Math.sin(t * 0.0016);
     if (reduced) {
       group.rotation.y = yaw;
       group.rotation.x = pitch;

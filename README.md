@@ -1,18 +1,14 @@
-<a href="https://jithinseemakurthi.github.io/jithinseemakurthi/"><img src="./assets/workstation.gif" width="100%" alt="Jithin Seemakurthi — full-stack developer, AI agent architect and ECE undergraduate. A 3D retro computer turns and blinks." /></a>
+<a href="https://jithinseemakurthi.github.io/jithinseemakurthi/"><img src="./assets/night.gif" width="100%" alt="Jithin Seemakurthi — full-stack developer, AI agent architect and ECE undergraduate. A 3D retro computer turns and blinks." /></a>
 
-<p align="center">
-  <a href="#selected-projects"><strong>Projects</strong></a>　·　
-  <a href="#toolbox"><strong>Toolbox</strong></a>　·　
-  <a href="#contributions-in-3d"><strong>Contributions</strong></a>　·　
-  <a href="https://jithinseemakurthi.github.io/jithinseemakurthi/"><strong>3D portfolio ↗</strong></a>　·　
-  <a href="mailto:jithinseemakurthi@gmail.com"><strong>Email me</strong></a>
-</p>
+<p align="center"><a href="https://jithinseemakurthi.github.io/jithinseemakurthi/"><img width="42%" src="./assets/launch-0.svg" alt="Open 3D portfolio" /></a>　<a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?play=1"><img width="42%" src="./assets/launch-1.svg" alt="Play Star Catcher" /></a></p>
+
+<p align="center"><a href="#selected-projects">Projects</a>　·　<a href="#toolbox">Toolbox</a>　·　<a href="#contributions-in-3d">Contributions</a>　·　<a href="mailto:jithinseemakurthi@gmail.com">Email me</a></p>
 
 I’m Jithin, an electronics and communication engineering student. I build apps that help people make sense of sensor readings, spot risks on a map and run AI models on their own machines.
 
 ## Selected projects
 
-<p align="center"><a href="https://github.com/jithinseemakurthi/geosentinel-ner"><img width="32%" src="./assets/project-0.svg" alt="GeoSentinel-NER repository" /></a> <a href="https://github.com/jithinseemakurthi/VIBE_GUIDER"><img width="32%" src="./assets/project-1.svg" alt="Vibe Guider repository" /></a> <a href="https://github.com/jithinseemakurthi/Predictive-Maintenance-AI"><img width="32%" src="./assets/project-2.svg" alt="Predictronics AI repository" /></a></p>
+<p align="center"><a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?project=1"><img width="32%" src="./assets/project-0.svg" alt="GeoSentinel-NER on the 3D monitor" /></a> <a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?project=2"><img width="32%" src="./assets/project-1.svg" alt="Vibe Guider on the 3D monitor" /></a> <a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?project=3"><img width="32%" src="./assets/project-2.svg" alt="Predictronics AI on the 3D monitor" /></a></p>
 
 <details open>
 <summary><strong>GeoSentinel-NER</strong> · Mapping landslide risk</summary>

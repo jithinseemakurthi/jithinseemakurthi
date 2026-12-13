@@ -665,3 +665,147 @@ code {
     transition: none !important;
   }
 }
+
+body {
+  background: #0c0b14;
+  --accent: #ff945c;
+  --line: #30293f;
+  overflow-x: clip;
+}
+header {
+  background: #0d0a17;
+}
+#sky {
+  position: absolute;
+  width: 100vw;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -2;
+  top: 0;
+  mask-image:
+    linear-gradient(90deg, #0001, #0002 29%, #000 66%),
+    linear-gradient(black 80%, transparent);
+  mask-composite: intersect;
+}
+.visual:after,
+.visual:before {
+  display: none;
+}
+h1 span {
+  color: #ff8758;
+}
+.micro {
+  color: #ffad74;
+}
+.intro p {
+  color: #cec6da;
+}
+#play {
+  pointer-events: auto;
+  gap: 9px;
+  display: flex;
+  align-items: center;
+  font: 14px Mono;
+  color: #ffb388;
+  margin-top: 24px;
+}
+#play:hover {
+  color: white;
+}
+#play svg {
+  width: 22px;
+  fill: currentColor;
+}
+.controls {
+  background: #0c0919e8;
+  border: 1px solid #ffffff21;
+  border-radius: 36px;
+  padding: 5px 7px;
+  color: #eee1fe;
+  bottom: 4%;
+}
+#swap,
+#reset {
+  background: #281b3a;
+  border-color: #ffffff24;
+}
+#stage {
+  filter: drop-shadow(0 13px 14px #08051e66);
+}
+.card,
+dialog {
+  background: #161320;
+  border-color: #382e47;
+}
+.card:hover {
+  box-shadow: 0 18px 44px #04021088;
+}
+.card:hover .art svg {
+  transform: scale(1.13) translateY(-4px);
+}
+#skills code {
+  background: #1d172a;
+  border-color: #362947;
+}
+#gamebar {
+  position: absolute;
+  bottom: 3%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #0d0b1ef5;
+  padding: 11px 18px;
+  border-radius: 28px;
+  font: 13px Mono;
+}
+#gamebar button {
+  color: #ffaf77;
+  min-height: 28px;
+}
+#gamebar small {
+  color: white;
+}
+.playing #stage {
+  cursor: crosshair;
+}
+.playing #stage:focus {
+  outline: none;
+}
+@media (max-width: 760px) {
+  #sky {
+    height: min(115vw, 580px);
+    bottom: 0;
+    top: auto;
+    mask-image: linear-gradient(transparent, black 20%, black 82%, transparent);
+  }
+  #play {
+    margin-top: 16px;
+  }
+  .controls {
+    bottom: 1%;
+  }
+  #gamebar {
+    gap: 10px;
+    bottom: 0;
+    padding: 8px 12px;
+  }
+  #gamebar small {
+    font-size: 11px;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .actions {
+    gap: 6px;
+  }
+  .actions .btn {
+    padding: 11px 9px;
+  }
+  .controls {
+    bottom: 2%;
+  }
+}
+
+#gamebar {
+  z-index: 3;
+}

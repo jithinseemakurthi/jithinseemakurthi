@@ -99,6 +99,7 @@
     </header>
     <main class="wrap">
       <section class="hero">
+        <canvas id="sky" aria-hidden="true"></canvas>
         <div class="intro">
           <div class="micro"><b>&gt;_</b> HELLO, WORLD!</div>
           <h1>Jithin<br />Seemakurthi<span>.</span></h1>
@@ -159,8 +160,20 @@
               >Get in touch</a
             >
           </div>
+          <button id="play" hidden>
+            <svg viewBox="0 0 13 11">
+              <path
+                fill-rule="evenodd"
+                d="M2 0h1v1H2zM10 0h1v1h-1zM3 1h1v1H3zM9 1h1v1H9zM2 2h9v1h1v1h1v5h-2V7h-1v2H3V7H2v2H0V4h1V3h1zM3 4v2h2V4zM8 4v2h2V4zM2 9h2v2H2zM9 9h2v2H9z"
+              /></svg
+            >Play Star Catcher →
+          </button>
         </div>
         <div class="visual">
+          <div id="gamebar" hidden>
+            <small id="status" role="status"></small
+            ><button id="again">Replay</button><button id="exit">Exit ×</button>
+          </div>
           <div
             id="stage"
             tabindex="0"
