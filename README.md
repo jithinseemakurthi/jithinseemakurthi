@@ -1,58 +1,44 @@
-<a href="https://jithinseemakurthi.github.io/jithinseemakurthi/"><img src="./assets/night.gif" width="100%" alt="Jithin Seemakurthi — full-stack developer, AI agent architect and ECE undergraduate. A 3D retro computer turns and blinks." /></a>
+[![Jithin Kumar, ECE student at SRM University-AP. Open my 3D portfolio.](./assets/nova-header.svg)](https://jithin-kumar-nova.vercel.app/)
 
-<p align="center"><a href="https://jithinseemakurthi.github.io/jithinseemakurthi/"><img width="42%" src="./assets/launch-0.svg" alt="Open 3D portfolio" /></a>　<a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?play=1"><img width="42%" src="./assets/launch-1.svg" alt="Play Star Catcher" /></a></p>
+<p align="center"><a href="https://jithin-kumar-nova.vercel.app/"><b>Explore my 3D portfolio ↗</b></a>　 ·　 <a href="https://www.linkedin.com/in/seemakurthi-jithin-kumar-b775b9348/">LinkedIn</a>　 ·　 <a href="mailto:jithinseemakurthi@gmail.com">Email</a>　 ·　 <a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?play=1">Play Star Catcher ↗</a></p>
 
-<p align="center"><a href="#selected-projects">Projects</a>　·　<a href="#toolbox">Toolbox</a>　·　<a href="#contributions-in-3d">Contributions</a>　·　<a href="mailto:jithinseemakurthi@gmail.com">Email me</a></p>
+I design digital circuits in **Verilog** and build software that helps people interpret sensor data. I’m a second-year Electronics and Communication Engineering student at SRM University-AP, looking for an internship in **chip design or testing**.
 
-I’m Jithin, an electronics and communication engineering student. I build apps that help people make sense of sensor readings, spot risks on a map and run AI models on their own machines.
+## Hardware concept
+
+[![SafeChip x1. Open the interactive model to rotate the sensor board and assemble the enclosure.](./assets/safechip.jpg)](https://jithin-kumar-nova.vercel.app/#assembly)
+
+[Inspect the 3D assembly ↗](https://jithin-kumar-nova.vercel.app/#assembly)
 
 ## Selected projects
 
-<p align="center"><a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?project=1"><img width="32%" src="./assets/project-0.svg" alt="GeoSentinel-NER on the 3D monitor" /></a> <a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?project=2"><img width="32%" src="./assets/project-1.svg" alt="Vibe Guider on the 3D monitor" /></a> <a href="https://jithinseemakurthi.github.io/jithinseemakurthi/?project=3"><img width="32%" src="./assets/project-2.svg" alt="Predictronics AI on the 3D monitor" /></a></p>
+| Project | What you can try |
+| :--- | :--- |
+| [**Predictronics AI**](https://github.com/jithinseemakurthi/Predictive-Maintenance-AI) | [Load equipment readings](https://jithinseemakurthi.github.io/Predictive-Maintenance-AI/), set operating limits and see which channels trigger an alert. |
+| [**GeoSentinel-NER**](https://github.com/jithinseemakurthi/geosentinel-ner) | Explore a prototype that maps landslide risk in Northeast India using weather, satellite and sensor data. |
+| [**Vibe Guider**](https://github.com/jithinseemakurthi/VIBE_GUIDER) | Run a local AI workspace with Ollama and analyse selected video frames on your own device. |
+| [**PhoneInfo**](https://github.com/jithinseemakurthi/phoneinfo-live-location) | Pair devices with a one-time link and share a location map with permission. |
 
-<details open>
-<summary><strong>GeoSentinel-NER</strong> · Mapping landslide risk</summary>
+## Client work
 
-An early-warning platform for Northeast India. I use PostGIS for spatial data and FastAPI to serve the information behind the map.
+[**Lavanya Bangles**](https://github.com/jithinseemakurthi/lavanya-bangles) pairs a jewellery catalogue with a rotatable 3D preview. For **Elkay Sanitations**, I built a catalogue that sends a shortlist to the store through WhatsApp. For **House of Bakers**, I built an ordering flow with cake customisation, delivery slots and payment verification.
 
-`Python` `FastAPI` `PostGIS`　 [Explore the code ↗](https://github.com/jithinseemakurthi/geosentinel-ner)
+[See all three in 3D ↗](https://jithin-kumar-nova.vercel.app/#lavanya)
 
-</details>
+## Toolkit
 
-<details>
-<summary><strong>Vibe Guider</strong> · Running AI locally</summary>
-
-A React workspace for working with language models on your own computer through Ollama.
-
-`TypeScript` `React` `Ollama`　 [Explore the code ↗](https://github.com/jithinseemakurthi/VIBE_GUIDER) · [Open demo ↗](https://vibe-guider.vercel.app/)
-
-</details>
-
-<details>
-<summary><strong>Predictronics AI</strong> · Monitoring equipment health</summary>
-
-Import a CSV or connect a live gateway to chart equipment readings over time. The dashboard stays empty until it receives real measurements.
-
-`TypeScript` `React` `Recharts`　 [Explore the code ↗](https://github.com/jithinseemakurthi/Predictive-Maintenance-AI) · [Open demo ↗](https://jithinseemakurthi.github.io/Predictive-Maintenance-AI/)
-
-</details>
-
-<details>
-<summary><strong>More builds</strong> · Live maps and 3D shopping</summary>
-
-- [PhoneInfo Live Location](https://github.com/jithinseemakurthi/phoneinfo-live-location) uses WebSockets and Leaflet for consent-based location sharing.
-- [Lavanya Bangles](https://github.com/jithinseemakurthi/lavanya-bangles) is a Three.js storefront for handcrafted silk-thread jewellery.
-
-</details>
-
-## Toolbox
-
-**Interfaces**　 `React` `TypeScript` `Three.js` `Tailwind CSS`<br />
-**AI and data**　 `Python` `Ollama` `LangChain` `FastAPI` `PostGIS`<br />
-**Electronics**　 `Embedded C` `MATLAB` `Signal processing` `Circuit design`
+**Electronics**　 `Verilog HDL` `Xilinx Vivado` `Embedded systems` `IoT`<br />
+**Software**　 `C` `Python` `Java` `TypeScript` `React` `Node.js`<br />
+**Data and graphics**　 `FastAPI` `PostGIS` `MapLibre GL` `Three.js` `Ollama`
 
 ## Contributions in 3D
 
 [![Isometric view of my GitHub contributions](./profile-3d-contrib/profile-night-rainbow.svg)](https://github.com/jithinseemakurthi?tab=overview)
 
-<p align="center"><a href="https://github.com/jithinseemakurthi?tab=repositories">All repositories ↗</a>　·　<a href="mailto:jithinseemakurthi@gmail.com">jithinseemakurthi@gmail.com</a></p>
+<details>
+<summary>Open the retro arcade</summary>
+
+[![A rotating computer. Play Star Catcher.](./assets/night.gif)](https://jithinseemakurthi.github.io/jithinseemakurthi/?play=1)
+
+[Browse the retro portfolio](https://jithinseemakurthi.github.io/jithinseemakurthi/) · [All repositories](https://github.com/jithinseemakurthi?tab=repositories)
+</details>
