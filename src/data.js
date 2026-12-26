@@ -68,6 +68,19 @@ export const publishedProjects = [
     stack: 'JavaScript · WebSockets · Leaflet',
     url: 'https://github.com/jithinseemakurthi/phoneinfo-live-location',
   },
+  {
+    name: 'Gren Wall Studio',
+    detail: 'A Windows workspace for lead tracking, callbacks and Telugu voice conversations.',
+    stack: 'Python · Qwen · Vachik · sherpa-onnx',
+    url: 'https://github.com/jithinseemakurthi/gren-wall-studio',
+  },
+  {
+    name: 'Twiggy Genie',
+    detail: 'Find meals by budget, ask about nutrition and simulate group orders in chat.',
+    stack: 'MiniLM · SmolLM2 · Supabase · MCP',
+    url: 'https://github.com/jithinseemakurthi/twiggy-genie',
+    demo: 'https://twiggy-genie-weld.vercel.app/',
+  },
 ];
 
 export const skillGroups = [

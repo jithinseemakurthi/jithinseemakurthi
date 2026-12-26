@@ -14,6 +14,8 @@ I design digital circuits in **Verilog** and build software that helps people in
 
 | Project | What you can try |
 | :--- | :--- |
+| [**Gren Wall Studio**](https://github.com/jithinseemakurthi/gren-wall-studio) | Organise leads, schedule callbacks and use a Telugu voice assistant on Windows with local speech models. |
+| [**Twiggy Genie**](https://github.com/jithinseemakurthi/twiggy-genie) | [Try the demo](https://twiggy-genie-weld.vercel.app/) to find meals by budget, ask about nutrition and simulate a group order. |
 | [**Predictronics AI**](https://github.com/jithinseemakurthi/Predictive-Maintenance-AI) | [Load equipment readings](https://jithinseemakurthi.github.io/Predictive-Maintenance-AI/), set operating limits and see which channels trigger an alert. |
 | [**GeoSentinel-NER**](https://github.com/jithinseemakurthi/geosentinel-ner) | Explore a prototype that maps landslide risk in Northeast India using weather, satellite and sensor data. |
 | [**Vibe Guider**](https://github.com/jithinseemakurthi/VIBE_GUIDER) | Run a local AI workspace with Ollama and analyse selected video frames on your own device. |

@@ -76,6 +76,7 @@ document
   .querySelectorAll(".card")
   .forEach((el, i) => (el.onclick = () => showProject(i)));
 $("extra").innerHTML = [
+  ...publishedProjects.slice(4),
   publishedProjects[3],
   {
     name: "Lavanya Bangles",
